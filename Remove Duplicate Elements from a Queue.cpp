@@ -3,41 +3,32 @@
 #include <set>
 using namespace std;
 
-int main()
-{
-    queue<int> q, temp;
-    set<int> s;
-    int n, x;
+int main() {
+    queue<int> q;
+    set<int> seen;
 
-    cout << "Enter number of elements: ";
-    cin >> n;
+    q.push(10);
+    q.push(20);
+    q.push(10);
+    q.push(30);
+    q.push(20);
+    q.push(40);
 
-    cout << "Enter elements: ";
+    int n = q.size();
 
-    for(int i = 0; i < n; i++)
-    {
-        cin >> x;
-        q.push(x);
-    }
-
-    while(!q.empty())
-    {
-        int val = q.front();
+    for (int i = 0; i < n; i++) {
+        int x = q.front();
         q.pop();
 
-        if(s.find(val) == s.end())
-        {
-            temp.push(val);
-            s.insert(val);
+        if (seen.find(x) == seen.end()) {
+            seen.insert(x);
+            q.push(x);
         }
     }
 
-    cout << "Queue after removing duplicates: ";
-
-    while(!temp.empty())
-    {
-        cout << temp.front() << " ";
-        temp.pop();
+    while (!q.empty()) {
+        cout << q.front() << " ";
+        q.pop();
     }
 
     return 0;
